@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Enterprise Operations Suite & Ticket Scheduler",
+  "version": "3.0.0",
+  "description": "Premium sidebar operations panel with automated alarms, task routing, locations, and Genuity ticket pipeline integrations.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "activeTab"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open Advanced Operations Panel"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.gogenuity.com/*"],
+      "js": ["content.js"]
+    }
+  ]
+}
